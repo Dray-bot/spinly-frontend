@@ -4,8 +4,8 @@ export async function POST(req) {
   try {
     const booking = await req.json();
 
-    // Send booking to Express backend
-    const response = await fetch("http://localhost:5000/api/bookings", {
+    // Send booking to deployed Express backend
+    const response = await fetch("https://spinly-backend-rjl6.onrender.com/api/bookings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(booking),

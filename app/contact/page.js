@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, useAnimation, useInView } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Patrick_Hand } from "next/font/google";
 
 const patHand = Patrick_Hand({ weight: "400", subsets: ["latin"] });
@@ -49,7 +49,7 @@ export default function ContactPage() {
       </motion.h1>
 
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 px-4 md:px-0">
-        {/* Left Panel - Contact Info */}
+        {/* Left Panel */}
         <motion.div
           className="flex-1 bg-white shadow-lg rounded-lg p-8 flex flex-col gap-6"
           initial={{ opacity: 0, x: -30 }}
@@ -80,52 +80,40 @@ export default function ContactPage() {
           </div>
         </motion.div>
 
-        {/* Right Panel - Contact Form & Map */}
+        {/* Right Panel */}
         <div className="flex-1 flex flex-col gap-6">
-          <form
-            className="bg-white p-8 rounded-lg shadow-lg flex flex-col gap-6"
-            onSubmit={handleSubmit}
-          >
-            {fields.map((field, idx) => {
-              const ref = useRef(null);
-              const controls = useAnimation();
-              const isInView = useInView(ref, { margin: "-100px 0px" });
-
-              useEffect(() => {
-                if (isInView) controls.start({ opacity: 1, y: 0, transition: { duration: 0.6, delay: idx * 0.1 } });
-              }, [isInView, controls, idx]);
-
-              return (
-                <motion.div
-                  key={field.name}
-                  ref={ref}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={controls}
-                >
-                  {field.type === "textarea" ? (
-                    <textarea
-                      name={field.name}
-                      value={formData[field.name]}
-                      onChange={handleChange}
-                      rows={field.rows}
-                      placeholder={field.placeholder}
-                      className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
-                      required
-                    />
-                  ) : (
-                    <input
-                      type={field.type}
-                      name={field.name}
-                      value={formData[field.name]}
-                      onChange={handleChange}
-                      placeholder={field.placeholder}
-                      className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
-                      required
-                    />
-                  )}
-                </motion.div>
-              );
-            })}
+          <form className="bg-white p-8 rounded-lg shadow-lg flex flex-col gap-6" onSubmit={handleSubmit}>
+            {fields.map((field, idx) => (
+              <motion.div
+                key={field.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+              >
+                {field.type === "textarea" ? (
+                  <textarea
+                    name={field.name}
+                    value={formData[field.name]}
+                    onChange={handleChange}
+                    rows={field.rows}
+                    placeholder={field.placeholder}
+                    className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
+                    required
+                  />
+                ) : (
+                  <input
+                    type={field.type}
+                    name={field.name}
+                    value={formData[field.name]}
+                    onChange={handleChange}
+                    placeholder={field.placeholder}
+                    className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
+                    required
+                  />
+                )}
+              </motion.div>
+            ))}
 
             {status.message && (
               <motion.p
@@ -162,7 +150,7 @@ export default function ContactPage() {
               width="100%"
               height="100%"
               style={{ border: 0 }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>

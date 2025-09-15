@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Patrick_Hand } from "next/font/google";
 import { Instagram, Facebook, Twitter, Linkedin } from "react-feather";
 
@@ -23,10 +24,10 @@ export default function Footer() {
 
         {/* Navigation Links */}
         <div className="flex flex-wrap justify-center md:justify-start gap-6 font-medium text-gray-600">
-          <a href="/" className="hover:text-blue-600 transition-colors duration-300">Home</a>
-          <a href="/services" className="hover:text-blue-600 transition-colors duration-300">Services</a>
-          <a href="/booking" className="hover:text-blue-600 transition-colors duration-300">Book Now</a>
-          <a href="/contact" className="hover:text-blue-600 transition-colors duration-300">Contact</a>
+          <Link href="/" className="hover:text-blue-600 transition-colors duration-300">Home</Link>
+          <Link href="/services" className="hover:text-blue-600 transition-colors duration-300">Services</Link>
+          <Link href="/booking" className="hover:text-blue-600 transition-colors duration-300">Book Now</Link>
+          <Link href="/contact" className="hover:text-blue-600 transition-colors duration-300">Contact</Link>
         </div>
 
         {/* Social Links */}

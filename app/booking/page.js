@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, useAnimation, useInView } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Patrick_Hand } from "next/font/google";
 
 const patHand = Patrick_Hand({ weight: "400", subsets: ["latin"] });
@@ -20,9 +20,7 @@ export default function BookingsPage() {
 
   const [status, setStatus] = useState({ message: "", type: "" });
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -84,66 +82,50 @@ export default function BookingsPage() {
         className="max-w-3xl mx-auto bg-white bg-opacity-95 backdrop-blur-md shadow-2xl p-8 md:p-12 flex flex-col gap-6"
         onSubmit={handleSubmit}
       >
-        {fields.map((field, idx) => {
-          const ref = useRef(null);
-          const controls = useAnimation();
-          const isInView = useInView(ref, { margin: "-100px 0px" });
-
-          useEffect(() => {
-            if (isInView) {
-              controls.start({ opacity: 1, y: 0, transition: { duration: 0.6, delay: idx * 0.1 } });
-            }
-          }, [isInView, controls, idx]);
-
-          return (
-            <motion.div
-              key={field.name}
-              ref={ref}
-              initial={{ opacity: 0, y: 20 }}
-              animate={controls}
-            >
-              {field.type === "select" ? (
-                <motion.select
-                  name={field.name}
-                  value={formData[field.name]}
-                  onChange={handleChange}
-                  required
-                  whileFocus={{ scale: 1.02, boxShadow: "0 0 10px rgba(59,130,246,0.5)" }}
-                  className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
-                >
-                  <option value="" disabled className="text-gray-500">
-                    {field.placeholder}
+        {fields.map((field, idx) => (
+          <motion.div
+            key={field.name}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: idx * 0.1 }}
+          >
+            {field.type === "select" ? (
+              <select
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
+              >
+                <option value="" disabled>{field.placeholder}</option>
+                {field.options.map((opt, i) => (
+                  <option key={i} value={opt.toLowerCase()}>
+                    {opt}
                   </option>
-                  {field.options.map((opt, i) => (
-                    <option key={i} value={opt.toLowerCase()} className="text-gray-900">
-                      {opt}
-                    </option>
-                  ))}
-                </motion.select>
-              ) : field.type === "textarea" ? (
-                <motion.textarea
-                  name={field.name}
-                  value={formData[field.name]}
-                  onChange={handleChange}
-                  rows={field.rows}
-                  placeholder={field.placeholder}
-                  whileFocus={{ scale: 1.02, boxShadow: "0 0 10px rgba(59,130,246,0.5)" }}
-                  className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
-                />
-              ) : (
-                <motion.input
-                  type={field.type || "text"}
-                  name={field.name}
-                  value={formData[field.name]}
-                  onChange={handleChange}
-                  placeholder={field.placeholder}
-                  whileFocus={{ scale: 1.02, boxShadow: "0 0 10px rgba(59,130,246,0.5)" }}
-                  className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
-                />
-              )}
-            </motion.div>
-          );
-        })}
+                ))}
+              </select>
+            ) : field.type === "textarea" ? (
+              <textarea
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                rows={field.rows}
+                placeholder={field.placeholder}
+                className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
+              />
+            ) : (
+              <input
+                type={field.type}
+                name={field.name}
+                value={formData[field.name]}
+                onChange={handleChange}
+                placeholder={field.placeholder}
+                className="w-full border border-gray-400 text-gray-900 text-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm"
+              />
+            )}
+          </motion.div>
+        ))}
 
         {status.message && (
           <motion.p
