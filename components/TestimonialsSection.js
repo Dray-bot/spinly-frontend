@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { Patrick_Hand } from "next/font/google";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const patHand = Patrick_Hand({ weight: "400", subsets: ["latin"] });
 
 const testimonials = [
-  { name: "Jane Doe", feedback: "Spinly made laundry effortless! Fast pickup and delivery. Highly recommend!", avatar: "https://randomuser.me/api/portraits/women/44.jpg" },
-  { name: "John Smith", feedback: "Clothes always come back fresh and neatly folded. Excellent service!", avatar: "https://randomuser.me/api/portraits/men/46.jpg" },
-  { name: "Emily Clark", feedback: "Booking was super easy and the team is super friendly. Love Spinly!", avatar: "https://randomuser.me/api/portraits/women/65.jpg" },
-  { name: "Michael Brown", feedback: "Spinly saves me hours every week. Professional and reliable.", avatar: "https://randomuser.me/api/portraits/men/52.jpg" },
+  { name: "Jane Doe", feedback: "Spinly made laundry effortless! Fast pickup and delivery. Highly recommend!", avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHh9Y7tcmwEr_od64uK2G5DokOr_yxia1xVw&s" },
+  { name: "John Smith", feedback: "Clothes always come back fresh and neatly folded. Excellent service!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmFuZG9tJTIwcGVvcGxlfGVufDB8fDB8fHww" },
+  { name: "Emily Clark", feedback: "Booking was super easy and the team is super friendly. Love Spinly!", avatar: "https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cmFuZG9tJTIwcGVvcGxlfGVufDB8fDB8fHww" },
+  { name: "Michael Brown", feedback: "Spinly saves me hours every week. Professional and reliable.", avatar: "https://images.unsplash.com/photo-1496345875659-11f7dd282d1d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHJhbmRvbSUyMHBlcnNvbnxlbnwwfHwwfHx8MA%3D%3D" },
 ];
 
 export default function TestimonialsSection() {
@@ -38,8 +39,16 @@ export default function TestimonialsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: i * 0.2 }}
             >
-              <img src={t.avatar} alt={t.name} className="w-16 h-16 rounded-full object-cover mb-4" />
-              <p className={`text-lg md:text-xl text-gray-700 ${patHand.className}`}>"{t.feedback}"</p>
+              <Image
+                src={t.avatar}
+                alt={t.name}
+                width={64}
+                height={64}
+                className="rounded-full object-cover mb-4"
+              />
+              <p className={`text-lg md:text-xl text-gray-700 ${patHand.className}`}>
+                &quot;{t.feedback}&quot;
+              </p>
               <span className="font-semibold text-gray-800 mt-2">{t.name}</span>
             </motion.div>
           ))}
@@ -55,8 +64,16 @@ export default function TestimonialsSection() {
             transition={{ duration: 0.7 }}
             className="md:hidden flex flex-col items-center text-center gap-4 p-6 bg-white rounded-xl shadow-xl"
           >
-            <img src={testimonials[index].avatar} alt={testimonials[index].name} className="w-16 h-16 rounded-full object-cover mb-4" />
-            <p className={`text-lg md:text-xl text-gray-700 ${patHand.className}`}>"{testimonials[index].feedback}"</p>
+            <Image
+              src={testimonials[index].avatar}
+              alt={testimonials[index].name}
+              width={64}
+              height={64}
+              className="rounded-full object-cover mb-4"
+            />
+            <p className={`text-lg md:text-xl text-gray-700 ${patHand.className}`}>
+              &quot;{testimonials[index].feedback}&quot;
+            </p>
             <span className="font-semibold text-gray-800 mt-2">{testimonials[index].name}</span>
 
             {/* Circular Navigation Arrows */}
